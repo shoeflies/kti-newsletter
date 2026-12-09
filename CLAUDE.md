@@ -2,11 +2,11 @@
 
 ## 프로젝트 개요
 
-76개 포트폴리오 회사의 뉴스를 자동으로 수집·필터링하여 담당자별로 이메일 발송하는 자동화 봇입니다.
+74개 포트폴리오 회사의 뉴스를 자동으로 수집·필터링하여 담당자별로 이메일 발송하는 자동화 봇입니다.
 
 - **자동 실행**: GitHub Actions (월-금 오전 7시 KST)
 - **핵심 기능**: 키워드 검색 → 임베딩 중복 제거 → AI 관련성 필터 → 투자 유치 딜 수집 → 이메일 발송
-- **처리량**: 76개 회사, 8명 담당자
+- **처리량**: 74개 회사, 7명 담당자
 
 ---
 
@@ -45,7 +45,7 @@ Step 4: 담당자별 이메일 발송
 
 | 파일 | 역할 |
 |------|------|
-| `main.py` | 메인 실행 (전체 76개 회사) |
+| `main.py` | 메인 실행 (전체 74개 회사) |
 | `test.py` | 테스트 실행 (6개 회사, AI 필터 비활성화) |
 | `utils/fetch_news.py` | Playwright 기반 Naver 뉴스 스크래핑 |
 | `utils/filter_similar_news.py` | Gemini Embedding & AI 필터링 |
@@ -57,7 +57,7 @@ Step 4: 담당자별 이메일 발송
 
 ## 주요 설정 파일
 
-### portfolio_news_data.csv (76개 회사)
+### portfolio_news_data.csv (74개 회사)
 
 ```csv
 기업명,회사소개,담당자,키워드
@@ -86,7 +86,7 @@ Step 4: 담당자별 이메일 발송
 - `enable_keyword_prefilter`: 키워드 미포함 기사를 API 호출 없이 0점 처리 (기본 `true`)
 - `send_test_copy`: `true`이면 정식 발송 외에 `TEST_EMAIL`로 복사본 추가 발송
 
-### user_info.json (8명 담당자)
+### user_info.json (7명 담당자)
 
 ```json
 {
@@ -331,7 +331,7 @@ KTI Portfolio Daily News(02/19: AI 스타트업 투자 급증...)
 
 ```
 kti-newsletter/
-├── main.py                      # 메인 실행 (76개 회사)
+├── main.py                      # 메인 실행 (74개 회사)
 ├── test.py                      # 테스트 실행 (6개 회사)
 ├── portfolio_news_data.csv      # 회사 정보 단일 소스
 ├── user_info.json               # 담당자 이메일
